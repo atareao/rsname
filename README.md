@@ -4,7 +4,7 @@
 [![Language](https://img.shields.io/badge/language-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Edition](https://img.shields.io/badge/rust--edition-2024-red.svg)]()
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey.svg)]()
+[![Platform](https://img.shields.io/badge/platform-Linux%20musl%20(Alpine)-lightgrey.svg)]()
 [![TUI](https://img.shields.io/badge/interface-Terminal%20UI-purple.svg)]()
 
 > 🚀 A powerful, intelligent terminal-based file renaming tool specifically designed for organizing media collections (movies, TV shows, documentaries) with automatic video file detection.
@@ -39,21 +39,35 @@
 
 - Rust 1.70+ with 2024 edition support
 - Terminal with Unicode support
+- For local builds: the musl target (`rustup target add x86_64-unknown-linux-musl`)
+  - Debian/Ubuntu: `sudo apt-get install musl-tools`
+  - Alpine: `apk add musl-dev build-base`
+
+> The distributed release binary is a static musl binary (no glibc dependency) and works on Alpine Linux and any Linux distribution.
 
 ### From Source
 
 ```bash
 git clone https://github.com/atareao/rsname.git
 cd rsname
-cargo build --release
-cargo install --path .
+rustup target add x86_64-unknown-linux-musl
+cargo build --release --target x86_64-unknown-linux-musl
+cargo install --path . --target x86_64-unknown-linux-musl
 ```
 
 ### Quick Install
 
 ```bash
-cargo install rsname
+rustup target add x86_64-unknown-linux-musl
+cargo install rsname --target x86_64-unknown-linux-musl
 ```
+
+## 🏔️ Alpine Linux
+
+The distributed release binary (`rsname-linux-x86_64`) is a static musl binary (no glibc dependency) and works on Alpine Linux and any Linux distribution.
+
+- **Download**: Get the binary from the [Releases](https://github.com/atareao/rsname/releases) page.
+- **Compile on Alpine**: `apk add build-base musl-dev` + `rustup target add x86_64-unknown-linux-musl` + `cargo build --release --target x86_64-unknown-linux-musl`.
 
 ## 🚀 Quick Start
 
@@ -164,8 +178,9 @@ Contributions are welcome! Please feel free to submit a Pull Request. For major 
 ```bash
 git clone https://github.com/atareao/rsname.git
 cd rsname
-cargo build
-cargo test
+rustup target add x86_64-unknown-linux-musl
+cargo build --target x86_64-unknown-linux-musl
+cargo test --target x86_64-unknown-linux-musl
 ```
 
 ### Code Style
