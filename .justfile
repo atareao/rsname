@@ -5,8 +5,14 @@ version  := `vampus show`
 list:
     @just --list
 
+build:
+    cargo build --release --target x86_64-unknown-linux-musl
+
+test:
+    cargo test --target x86_64-unknown-linux-musl
+
 install:
-    cargo install --path .
+    cargo install --path . --target x86_64-unknown-linux-musl
 
 upgrade:
     @vampus upgrade --patch
@@ -21,4 +27,3 @@ release:
     @gh release create v{{version}} \
         --title "Release v{{version}}" \
         --notes "Release v{{version}}"
-
